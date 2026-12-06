@@ -1,7 +1,12 @@
-import asyncio
 import time
-from collections import defaultdict, deque
 from typing import Literal
+from pydantic import BaseModel, Field
+from app.voice.config import CATALOGO_COMANDOS, VOICE_WAKE_WORD
+from app.voice.text_provider import interpretar_texto_gemini, interpretar_texto_groq
+from app.voice.validator import validar_propuesta_segura
+import asyncio
+from collections import defaultdict, deque
+
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 
@@ -143,3 +148,44 @@ async def interpret_voice_command(
         latencia_ms=latencia_ms,
         ejecutado=False,
     )
+
+class VoiceTextRequest(BaseModel):
+    texto: str = Field(..., min_length=1, max_length=300)
+    provider: Literal["gemini", "groq"] = "gemini"
+
+
+@router.post("/interpret-text")
+def interpret_voice_text(
+    payload: VoiceTextRequest,
+    actor=Depends(get_current_actor),
+):
+    t0 = time.perf_counter()
+    try:
+        if payload.provider == "groq":
+            raw = interpretar_texto_groq(payload.texto)
+        else:
+            raw = interpretar_texto_gemini(payload.texto)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Error al consultar {payload.provider.capitalize()}: {exc}",
+        ) from exc
+
+    valido, codigo, duracion_ms, motivo, wake_ok = validar_propuesta_segura(
+        raw, wake_word=VOICE_WAKE_WORD
+    )
+    latencia_ms = int((time.perf_counter() - t0) * 1000)
+
+    return {
+        "valido": valido,
+        "transcripcion": raw.transcripcion or payload.texto,
+        "codigo": codigo,
+        "comando_nombre": CATALOGO_COMANDOS.get(codigo) if codigo else None,
+        "duracion_ms": duracion_ms,
+        "motivo": motivo,
+        "wake_word_esperada": VOICE_WAKE_WORD,
+        "wake_word_detectada": wake_ok,
+        "proveedor": payload.provider,
+        "latencia_ms": latencia_ms,
+        "ejecutado": False,
+    }
