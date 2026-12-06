@@ -20,8 +20,10 @@ from app.services.auth_service import (
     validar_acceso_vehiculo, DEVICE_WS_KEY, GUEST_DURATION_MINUTES,
 )
 from app.websocket.websocket_manager import WebSocketManager
+from app.voice.router import router as voice_router
 
 app = FastAPI(title="API Excavadora IoT (RBAC + Admin + 21 SPs)", version="3.0")
+app.include_router(voice_router)
 
 app.add_middleware(
     CORSMiddleware,
