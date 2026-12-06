@@ -1,5 +1,6 @@
 import re
 import unicodedata
+from typing import Optional
 from app.voice.config import (
     CATALOGO_COMANDOS,
     VOICE_WAKE_WORD,
@@ -98,7 +99,7 @@ def validar_propuesta_segura(
     if propuesta.codigo not in CATALOGO_COMANDOS:
         return False, None, None, "Código propuesto fuera del catálogo permitido.", True
 
-    if propuesta.codigo == 13:
+    if propuesta.codigo in {5, 6, 7, 8, 13}:
         duracion = 0
     else:
         raw_dur = propuesta.duracion_ms if propuesta.duracion_ms is not None else DEFAULT_SIMULATED_DURATION_MS
