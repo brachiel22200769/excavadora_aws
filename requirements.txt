@@ -1,7 +1,11 @@
 ﻿fastapi
 uvicorn[standard]
-pydantic
 mysql-connector-python
 python-dotenv
+python-multipart
+pydantic
+google-genai
+groq
+pytest
 PyJWT
 bcrypt
