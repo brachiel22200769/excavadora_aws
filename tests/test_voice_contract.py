@@ -8,13 +8,13 @@ def test_propuesta_valida_con_wake_word():
     raw = AIProposalRaw(
         valido=True,
         transcripcion="Dora avanza dos segundos",
-        codigo=1,
+        codigo=2,
         duracion_ms=2000,
         motivo="Comando de avance",
     )
     valido, codigo, duracion, motivo, wake_ok = validar_propuesta_segura(raw, wake_word="dora")
     assert valido is True
-    assert codigo == 1
+    assert codigo == 2
     assert duracion == 2000
     assert wake_ok is True
 
@@ -23,7 +23,7 @@ def test_rechaza_sin_wake_word():
     raw = AIProposalRaw(
         valido=True,
         transcripcion="Avanza por favor",
-        codigo=1,
+        codigo=2,
         duracion_ms=1500,
         motivo="Avance",
     )

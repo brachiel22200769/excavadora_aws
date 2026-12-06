@@ -24,13 +24,12 @@ ACTION_GROUPS = [
     r"\b(avanz\w*|adelante|frente)\b",
     r"\b(retroced\w*|atras|reversa)\b",
     r"\b(gira\w*|volte\w*)\s+(a\s+la\s+)?(izquierda|derecha)\b",
-    r"\b(sub\w*|levant\w*|elev\w*)\s+(el\s+|la\s+)?(brazo|pala)\b",
-    r"\b(baj\w*|desciend\w*)\s+(el\s+|la\s+)?(brazo|pala)\b",
-    r"\b(abr\w*|descarg\w*|vaci\w*)\s+(la\s+)?pala\b",
-    r"\b(cierr\w*|cerr\w*|recog\w*|excav\w*)\b",
-    r"\b(cabina)\s+(a\s+la\s+)?(izquierda|derecha)\b",
-    r"\b(luces?|faros?)\b",
+    r"\b(brazo|cabina)\s+(a\s+la\s+)?(izquierda|izq|derecha|der)\b",
+    r"\b(garra|pala)\s+(arriba|abajo)\b|\b(sub\w*|baj\w*|levant\w*|abr\w*|cierr\w*|cerr\w*)\s+(la\s+)?(garra|pala)\b",
+    r"\b(luz|luces|faros?)\b",
     r"\b(sonido|claxon|bocina|pita\w*)\b",
+    r"\b(modo\s+demo|demo|demostracion)\b",
+    r"\b(encendido|on/off|enciend\w*\s+la\s+excavadora|apag\w*\s+la\s+excavadora)\b",
     r"\b(deten\w*|para\w*|alto|stop|frena\w*)\b",
 ]
 
